@@ -1,0 +1,20 @@
+{
+  "name": "lane-one",
+  "private": true,
+  "version": "0.1.0",
+  "license": "CC0-1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "deploy": "npm test && npm run build && npx --yes netlify-cli deploy --prod --dir=dist --no-build"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

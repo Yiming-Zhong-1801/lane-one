@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Lane One's header in miniature: paper background, tall heavy "L1", a thick rule, and lane ticks. -->
+  <rect width="512" height="512" fill="#eef0ea"/>
+  <g fill="#20241f">
+    <rect x="118" y="92" width="84" height="272"/>
+    <rect x="118" y="290" width="146" height="74"/>
+    <polygon points="310,92 394,92 394,364 310,364 310,182 258,202 258,134 310,114"/>
+    <rect x="96" y="392" width="320" height="20"/>
+  </g>
+  <g fill="#9ca292">
+    <rect x="96" y="430" width="6" height="34"/>
+    <rect x="148" y="430" width="6" height="34"/>
+    <rect x="200" y="430" width="6" height="34"/>
+    <rect x="252" y="430" width="6" height="34"/>
+    <rect x="304" y="430" width="6" height="34"/>
+    <rect x="356" y="430" width="6" height="34"/>
+    <rect x="410" y="430" width="6" height="34"/>
+  </g>
+</svg>

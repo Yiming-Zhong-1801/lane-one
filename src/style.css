@@ -1,0 +1,1460 @@
+:root {
+  --paper: #eef0ea;
+  --ink: #20241f;
+  --ink-soft: #565c50;
+  --ink-faint: #8a9081;
+  --line: #c9ccc0;
+  --line-strong: #9ca292;
+  --moss: #4c6b4f;
+  --moss-soft: #dce5d7;
+  --rust: #a6491f;
+  --rust-soft: #f0dccf;
+  --brick: #b23a3a;
+  --brick-soft: #f5dede;
+  --paper-raise: #f6f7f2;
+  --link: #1f5fb8;
+  --radius: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171b15;
+    --ink: #eceee6;
+    --ink-soft: #b7bcac;
+    --ink-faint: #767c6c;
+    --line: #3a3f34;
+    --line-strong: #4e5545;
+    --moss: #8fb88f;
+    --moss-soft: #26331f;
+    --rust: #e0955f;
+    --rust-soft: #3a2517;
+    --brick: #e17e7e;
+    --brick-soft: #3a1d1d;
+    --paper-raise: #1e231b;
+    --link: #7fb2f0;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #171b15;
+  --ink: #eceee6;
+  --ink-soft: #b7bcac;
+  --ink-faint: #767c6c;
+  --line: #3a3f34;
+  --line-strong: #4e5545;
+  --moss: #8fb88f;
+  --moss-soft: #26331f;
+  --rust: #e0955f;
+  --rust-soft: #3a2517;
+  --brick: #e17e7e;
+  --brick-soft: #3a1d1d;
+  --paper-raise: #1e231b;
+  --link: #7fb2f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.display {
+  font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+/* ---- header / lane strip ---- */
+.lanehead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  gap: 12px;
+}
+
+.lanehead h1 {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 0.95;
+}
+
+.lanehead .meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stripes {
+  height: 8px;
+  margin-bottom: 26px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0px,
+    var(--line) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* ---- section shell ---- */
+.section {
+  margin-bottom: 38px;
+}
+
+.section-title {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.section-title .tag {
+  font-size: 12px;
+  font-family: "Karla", sans-serif;
+  font-weight: 700;
+  color: var(--moss);
+  background: var(--moss-soft);
+  padding: 3px 8px;
+  border-radius: var(--radius);
+}
+
+.sub {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 16px;
+  max-width: 52ch;
+}
+
+.notice {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: var(--brick-soft);
+  border-left: 3px solid var(--brick);
+  font-size: 14px;
+}
+
+/* ---- pills / choices ---- */
+.pillrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pill {
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--moss);
+}
+
+.pill.active {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 22px;
+}
+
+.field label,
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--moss);
+}
+
+.rangeval {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--radius);
+  font-family: "Karla", sans-serif;
+}
+
+.btn:hover {
+  background: var(--moss);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+}
+
+.btn.secondary:hover {
+  border-color: var(--ink);
+}
+
+/* ---- lane rows (exercise list) ---- */
+.lane {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  align-items: flex-start;
+}
+
+.lane-num {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  width: 28px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.lane-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.lane-name {
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+.lane-scheme {
+  color: var(--moss);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.lane-info-toggle {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 0 0;
+  font-family: inherit;
+}
+
+.lane-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.lane-video {
+  margin-top: 10px;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-raise);
+  border-left: 3px solid var(--moss);
+}
+
+/* Shown behind the player until the video loads over it. */
+.video-frame::before {
+  content: "Loading video…";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.video-caption a {
+  color: var(--moss);
+  font-weight: 700;
+}
+
+.lane-info {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: var(--paper-raise);
+  border-left: 3px solid var(--moss);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  display: none;
+}
+
+.lane-info.open {
+  display: block;
+}
+
+.lane-info div + div {
+  margin-top: 6px;
+}
+
+.lane-info b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.rest-block {
+  padding: 22px 18px;
+  background: var(--rust-soft);
+  border-left: 3px solid var(--rust);
+  color: var(--ink);
+}
+
+.rest-block .display {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.aerobic-block {
+  padding: 22px 18px;
+  margin-bottom: 20px;
+  background: var(--moss-soft);
+  border-left: 3px solid var(--moss);
+  color: var(--ink);
+}
+
+.aerobic-target {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+.aerobic-block .actionrow {
+  margin-top: 16px;
+}
+
+.aerobic-clock {
+  font-size: 44px;
+  margin: 10px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aerobic-progress {
+  height: 10px;
+  margin-bottom: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.aerobic-progress-fill {
+  height: 100%;
+  background: var(--moss);
+}
+
+.aerobic-note {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.aerobic-done {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--moss);
+}
+
+.aerobic-block .delete-confirm {
+  margin-top: 12px;
+}
+
+.aerobic-block > .btn {
+  margin-top: 4px;
+}
+
+/* ---- next 7 days ---- */
+.week-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.week-day {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.week-date {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.week-train .week-summary {
+  font-weight: 700;
+}
+
+.week-rest .week-summary {
+  color: var(--ink-faint);
+}
+
+.week-day.today {
+  background: var(--moss-soft);
+  border-left: 3px solid var(--moss);
+}
+
+.week-day .status-badge {
+  grid-column: 2;
+  justify-self: start;
+  margin-bottom: 0;
+}
+
+.week-note {
+  margin-top: 10px;
+}
+
+/* ---- log card ---- */
+.logcard {
+  border: 1.5px solid var(--line-strong);
+  padding: 20px;
+}
+
+.logcard-title {
+  margin-bottom: 12px;
+}
+
+.logcard-title h3 {
+  font-size: 18px;
+}
+
+.effortrow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.efbtn {
+  flex: 1;
+  min-width: 64px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 10px 6px;
+  font-size: 12.5px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.efbtn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+.actionrow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logged-message {
+  margin-top: 12px;
+}
+
+/* ---- workout mode ---- */
+.workout-start {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.btn.small {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.workout-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.workout-progress {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.workout-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.workout-confirm,
+.delete-confirm {
+  padding: 14px 16px;
+  background: var(--brick-soft);
+  border-left: 3px solid var(--brick);
+  font-size: 14px;
+}
+
+.workout-confirm {
+  margin: -12px 0 24px;
+}
+
+.workout-confirm p,
+.delete-confirm p {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.workout-body {
+  text-align: center;
+}
+
+.workout-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--moss);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.workout-name {
+  font-size: 34px;
+  margin-top: 4px;
+}
+
+.workout-big {
+  font-size: 72px;
+  line-height: 1.1;
+  margin: 18px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.repcounter {
+  margin: 18px 0 12px;
+}
+
+.repcounter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.repcounter-number {
+  flex: 1;
+  margin: 0;
+  font-size: 52px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.repcounter-step {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.repcounter-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.repcounter-note {
+  margin: 6px 0 0;
+  min-height: 1.4em;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.workout-cue {
+  color: var(--ink-soft);
+  font-size: 14px;
+  max-width: 44ch;
+  margin: 0 auto 24px;
+}
+
+.workout-primary {
+  width: 100%;
+  padding: 18px 22px;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+/* ---- body map: which muscles this exercise works ---- */
+.bodymap {
+  margin: -8px auto 20px;
+}
+
+.bodymap svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  max-height: 160px;
+  margin: 0 auto;
+}
+
+.bodymap-off {
+  fill: var(--line);
+}
+
+.bodymap-on {
+  fill: var(--moss);
+}
+
+.bodymap-sore {
+  fill: var(--rust);
+}
+
+.bodymap-tap {
+  cursor: pointer;
+}
+
+.bodymap-tap:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.sorepicker {
+  margin: 0 0 18px;
+}
+
+.sorepicker svg {
+  max-width: 300px;
+  max-height: 260px;
+}
+
+.sore-hint {
+  margin: -6px 0 10px;
+}
+
+.sorepicker-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sorepicker-name {
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sorepicker-name.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.bodymap-label {
+  fill: var(--ink-faint);
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.bodymap-caption {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.workout-body .lane-video {
+  text-align: left;
+}
+
+/* ---- coach note ---- */
+.coachnote {
+  padding: 16px 18px;
+  background: var(--moss-soft);
+  border-left: 3px solid var(--moss);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.coachnote b {
+  display: block;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+/* ---- exercise swap ---- */
+.swap-hint {
+  margin: 12px 0 4px;
+}
+
+.swap-message {
+  margin: 8px 0 4px;
+  padding: 12px 16px;
+  background: var(--paper-raise);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--moss);
+  font-size: 14px;
+}
+
+.lane {
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: background-color 0.6s;
+}
+
+.lane.pressing {
+  background: var(--moss-soft);
+}
+
+/* ---- daily quote ---- */
+.dailyquote {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  background: var(--paper-raise);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--moss);
+}
+
+.dailyquote-label {
+  display: block;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 6px;
+}
+
+.dailyquote blockquote {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.dailyquote figcaption {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.dailyquote-about {
+  display: none;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.dailyquote-about.open {
+  display: block;
+}
+
+.dailyquote-about ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.dailyquote-about li {
+  margin-bottom: 4px;
+}
+
+.dailyquote-about a {
+  color: var(--link);
+}
+
+/* ---- ledger ---- */
+.ledgerrow {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.ledgerrow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-date {
+  color: var(--ink-faint);
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 15px;
+}
+
+.ledger-type {
+  font-weight: 700;
+}
+
+.ledger-note {
+  color: var(--ink-soft);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  background: var(--line-strong);
+}
+
+.status-done .status-dot {
+  background: var(--moss);
+}
+
+.status-skip .status-dot {
+  background: var(--brick);
+}
+
+.status-rest .status-dot {
+  background: var(--ink-faint);
+}
+
+.empty {
+  color: var(--ink-faint);
+  font-size: 14px;
+  padding: 20px 0;
+  border-top: 1px dashed var(--line);
+}
+
+/* ---- multiple plans ---- */
+.flash {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: var(--moss-soft);
+  border-left: 3px solid var(--moss);
+  font-size: 14px;
+}
+
+.plancard {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--line-strong);
+  border-left: 5px solid var(--moss);
+  border-radius: var(--radius);
+}
+
+.plancard:hover {
+  border-color: var(--ink);
+  border-left-color: var(--moss);
+}
+
+.plancard-open {
+  min-width: 0;
+  padding: 16px 8px 16px 18px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  font-family: "Karla", sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.plancard-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 6px 6px 0 0;
+}
+
+.plancard-action {
+  padding: 10px 12px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-family: "Karla", sans-serif;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.plancard-delete {
+  color: var(--brick);
+}
+
+.plancard .rename-form {
+  grid-column: 1 / -1;
+  padding: 16px 18px;
+}
+
+.rename-form .field-error {
+  margin-bottom: 4px;
+}
+
+.rename-form .actionrow {
+  margin-top: 12px;
+}
+
+.planbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plancard .delete-confirm {
+  grid-column: 1 / -1;
+  margin: 0 10px 10px;
+}
+
+.plancard-name {
+  display: block;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.status-badge-done {
+  background: var(--moss);
+  color: var(--paper);
+}
+
+.status-badge-skipped {
+  background: var(--brick-soft);
+  color: var(--brick);
+}
+
+.status-badge-rest {
+  background: var(--line);
+  color: var(--ink-soft);
+}
+
+.status-badge-running {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.status-badge-not-yet {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.plancard-today {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.plancard-meta {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.planbar {
+  margin-bottom: 20px;
+}
+
+.planbar-back {
+  background: none;
+  border: none;
+  padding: 6px 0;
+  margin-bottom: 4px;
+  font-family: "Karla", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--moss);
+  cursor: pointer;
+}
+
+.planbar-name {
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.textinput {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 16px;
+  font-family: "Karla", sans-serif;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+}
+
+.textinput:focus {
+  outline: 2px solid var(--moss);
+  outline-offset: 1px;
+}
+
+.field-error {
+  color: var(--brick);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.plan-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.autosave-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+p.autosave-note {
+  margin: -8px 0 0;
+}
+
+.autosave-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--moss);
+}
+
+.skip-link {
+  background: none;
+  border: none;
+  padding: 6px 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sore-open {
+  display: block;
+  margin: -6px 0 14px;
+}
+
+.ease-link {
+  display: block;
+  margin-top: 8px;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Easing off is a sensible choice, not a danger, so it doesn't use the delete box's warning colours. */
+.ease-confirm {
+  margin-top: 10px;
+  background: var(--paper-raise);
+  border-left-color: var(--ink-soft);
+}
+
+.delete-link {
+  background: none;
+  border: none;
+  padding: 6px;
+  color: var(--brick);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.delete-confirm {
+  align-self: stretch;
+}
+
+@media (max-width: 420px) {
+  .lanehead h1 {
+    font-size: 28px;
+  }
+
+  .ledgerrow {
+    grid-template-columns: 40px 1fr;
+    font-size: 12.5px;
+  }
+}
+
+/* ---- progress page ---- */
+.progress-open {
+  margin-top: 10px;
+}
+
+.progress-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.progress-tile {
+  background: var(--paper-raise);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--moss);
+  padding: 12px 10px;
+  border-radius: var(--radius);
+}
+
+.progress-value {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.progress-label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.progress-detail {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 4px;
+}
+
+.progress-burn {
+  padding: 14px 16px;
+  background: var(--moss-soft);
+  border-left: 3px solid var(--moss);
+  margin-bottom: 26px;
+}
+
+.progress-burn-text {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.progress-bananas {
+  font-size: 22px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.progress-burn-caveat {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.progress-subtitle {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  max-width: 320px;
+}
+
+.progress-day {
+  aspect-ratio: 1;
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  background: var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.progress-day.selected {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--moss);
+}
+
+.reps-week {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  column-gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.reps-week-name {
+  font-size: 14px;
+}
+
+.reps-bar {
+  height: 12px;
+  background: var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.reps-bar-fill {
+  height: 100%;
+  background: var(--rust);
+}
+
+.reps-bar-fill.full {
+  background: var(--moss);
+}
+
+.reps-week-value {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.paused-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 20px;
+  padding: 12px 14px;
+  background: var(--paper-raise);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--moss);
+}
+
+.paused-bar-text {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.upnext-line {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.upnext-toggle {
+  font-size: 14px;
+  padding: 6px 8px;
+}
+
+.upnext-list {
+  list-style: none;
+  margin: 4px auto 0;
+  padding: 0;
+  max-width: 360px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+.upnext-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.upnext-item.done {
+  color: var(--ink-soft);
+}
+
+.upnext-item.current {
+  background: var(--moss-soft);
+  font-weight: 700;
+}
+
+.upnext-item-amount {
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.workout-beat {
+  margin: 4px 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--rust);
+}
+
+.workout-cheer {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: var(--moss-soft);
+  border-left: 4px solid var(--moss);
+  font-weight: 700;
+}
+
+.progress-weekdays {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.progress-paging {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.progress-paging .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pastday {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.pastday .section-title {
+  justify-content: space-between;
+}
+
+.pastday-close {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px 4px;
+}
+
+.pastday-line {
+  margin: 0 0 6px;
+}
+
+.pastday-hint {
+  margin-top: -8px;
+  margin-bottom: 14px;
+}
+
+.pastday-saved {
+  margin: 8px 0 0;
+  color: var(--moss);
+  font-weight: 700;
+}
+
+.progress-day.trained {
+  background: var(--moss);
+}
+
+.progress-day.today {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.progress-legend {
+  margin-top: 10px;
+}
+
+.progress-note {
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
